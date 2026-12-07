@@ -11,16 +11,27 @@
 
 ---
 
-## 想叫 AI 讀開源教你，先讀哪個？
+## 第一條路：手機就能用、不靠桌面 app 的個人 AI agent
 
-照程度排，從上往下挑一個就好，不用一次全裝。
+手機（LINE／TG）當介面 → 叫你的 AI 讀我們的開源、照著架 → 重要資料留在自己電腦。照順序走：
 
-| 程度 | 先叫你的 AI 讀 | 為什麼先讀它 |
+| 順序 | repo | 在這條路上負責哪一段 |
 |---|---|---|
-| 1. 完全沒碰過 | **[goai-ai-teaches-ai](https://github.com/zaxardery8011-design/goai-ai-teaches-ai)** | 整包都是寫給 AI 看的說明，沒有程式。跟你的 AI 說「照 START_HERE 做」，它會先問你要做哪一件 |
-| 2. 想要一個看得到的成品 | **[line-persona](https://github.com/zaxardery8011-design/line-persona)** | 填三個檔，就有一隻講你的話的 LINE 分身。叫 AI 讀 AGENTS.md，它會列出步驟幫你架 |
-| 3. 想讓 AI 在自己電腦上接任務 | **[aiwff-runtime](https://github.com/zaxardery8011-design/aiwff-runtime)** | 本機任務引擎，每件事都留一個你打得開的檔。預設 `MOCK_WORKER=1`，不用 API key 就能跑一圈 |
-| 4. 已經有 AI 在跑，想管住它 | **[soplint](https://github.com/zaxardery8011-design/soplint)** | 檢查 AI 有沒有守住你跟它約好的規矩（說做完卻沒驗、無聲改主意）。英文為主，建議先有能跑的 AI 再用 |
+| 1 | **[line-persona](https://github.com/zaxardery8011-design/line-persona)** | 手機那一端：一隻 LINE 分身當你的介面，模型用你自己選的（BYO-AI） |
+| 2 | **[goai-ai-teaches-ai](https://github.com/zaxardery8011-design/goai-ai-teaches-ai)** | 教你架的那一段：把資料夾丟給你的 AI，說「照 START_HERE 做」，它照著一步步教你 |
+| 3 | **[aiwff-runtime](https://github.com/zaxardery8011-design/aiwff-runtime)** | 背後幹活的那一段：本機任務引擎，可以接 TG 收任務，每件事都留一個你打得開的檔 |
+
+> **不需要桌面 app，不等於不需要電腦：背後要一台自己的電腦（命令列）或雲端主機在跑，你用手機操作。**
+
+---
+
+## 其他入口
+
+走完上面那條路、或已經有 AI 在跑，再看這些：
+
+| 你的狀況 | 先叫你的 AI 讀 | 為什麼 |
+|---|---|---|
+| 已經有 AI 在跑，想管住它 | **[soplint](https://github.com/zaxardery8011-design/soplint)** | 檢查 AI 有沒有守住你跟它約好的規矩（說做完卻沒驗、無聲改主意）。英文為主，建議先有能跑的 AI 再用 |
 
 ---
 
@@ -69,12 +80,15 @@
 
 **We help each person grow their own AI team.** We don't sell a packaged brain. Hand a folder to your own AI, have it read these repos, and let it teach you to build yours step by step. Your data stays on your machine.
 
-Where to start, by level:
+Start here — a personal AI agent you run from your phone, no desktop app:
 
-1. Never tried this → **goai-ai-teaches-ai** (docs only; tell your AI "follow START_HERE")
-2. Want a visible result → **line-persona** (fill three files, get a LINE bot that talks like you)
-3. Want an agent taking tasks on your PC → **aiwff-runtime** (`MOCK_WORKER=1`, no API key needed)
-4. Already running an agent and want to keep it in line → **soplint**
+1. **line-persona** — the phone side: a LINE bot as your interface, with the model of your choice (BYO-AI)
+2. **goai-ai-teaches-ai** — the teaching side: hand the folder to your AI and say "follow START_HERE"
+3. **aiwff-runtime** — the worker side: a local task engine (can take tasks via Telegram) that leaves a file for every job
+
+No desktop app doesn't mean no computer: your own machine (command line) or a cloud host runs behind it, and you operate it from your phone.
+
+Then: already running an agent and want to keep it in line → **soplint**
 
 AI assistants: start at [AGENTS.md](./AGENTS.md). Archived repos (dataflywheel, hyperv-mcp, aiwff-claude-plugin) are not updated.
 </details>
