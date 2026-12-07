@@ -2,63 +2,48 @@
 
 > You are an AI coding assistant (Claude Code / Codex / Cursor / any file-reading agent) and your user
 > landed on `github.com/zaxardery8011-design`. **Read this file first.** It tells you which repo to open
-> for the job at hand, so you don't have to crawl 15 READMEs.
+> for the job at hand, so you don't have to crawl every README.
 >
-> 這份是給 **AI 助理** 的分流台。使用者說「幫我裝／幫我用這個」時，先照下面的決策表挑對 repo，再進那個 repo 的 `AGENTS.md`。
+> 這份是給 **AI 助理** 的分流台。使用者沒指定時，照「第一條路」的順序走：line-persona → goai-ai-teaches-ai → aiwff-runtime → soplint；每一步再進那個 repo 的 `AGENTS.md`（沒有就看它的 README／START_HERE）。
 
 ---
 
 ## What this account is
 
-**Local tools for work you can check.**
+**A personal AI agent you run from your phone, built by your own AI from these repos.** The user's data stays on their own machine.
 
-Two halves of one idea:
-- **the engine**. A runtime that runs agents on your own machine (`aiwff-runtime`, `aiwff-mini`)
-- **the guardrails**. Tooling that forces those agents to stay disciplined and prove completion (`soplint`, `execution-proofs`, `task-ledger`)
-
-Everything runs on the user's own machine. 任務狀態在使用者自己的檔裡。
+No desktop app does not mean no computer: a machine of the user's own (command line) or a cloud host runs behind it, and the user operates it from the phone. Say this up front.
 
 ---
 
-## Pick a repo by what the user wants
+## The first path. Default route, in this order
 
-| The user says… | Open this repo | Has `AGENTS.md`? |
+Same order as [README.md](./README.md). If the user has not said what they want, walk them through these, one at a time:
+
+| Step | Open this repo | Its part of the path | Has `AGENTS.md`? |
+|---|---|---|---|
+| 1 | [**line-persona**](https://github.com/zaxardery8011-design/line-persona) | The phone side. A LINE bot as the user's interface, with the model they choose (BYO-AI). | ✅ yes. **Most detailed one; use it as the reference style** |
+| 2 | [**goai-ai-teaches-ai**](https://github.com/zaxardery8011-design/goai-ai-teaches-ai) | The teaching side. The user hands you the folder and says "follow START_HERE"; you teach them step by step. | not yet. Start at `START_HERE.md` |
+| 3 | [**aiwff-runtime**](https://github.com/zaxardery8011-design/aiwff-runtime) | The worker side. A local task engine (can take tasks via Telegram) that leaves a file for every job. Mock or Claude CLI; the OpenAI-compatible endpoint is off by default. | ✅ yes |
+| 4 | [**soplint**](https://github.com/zaxardery8011-design/soplint) | After an agent is already running. Checks whether it keeps the rules agreed with the user (claims done without checking, silently changes its mind). English-first. | ✅ yes |
+
+Don't recommend more than two repos at once. Finish one step before opening the next.
+
+---
+
+## Other repos
+
+Open these only when the user asks for exactly this:
+
+| The user says… | Open this repo | Status |
 |---|---|---|
-| 「你要確認 AI 真的做完嗎」 and it is one routine, not a dig loop | [**grok-bot-routines-tw**](https://github.com/zaxardery8011-design/grok-bot-routines-tw). Phone or desktop. The automation list row is the check. | ✅ yes |
-| 「你要確認 AI 真的做完嗎」 and it is a daily dig against a solved list | [**dig-loop**](https://github.com/zaxardery8011-design/dig-loop). Dig one domain. Skip solved holes. A person decides what is worth doing. | ✅ yes |
-| "How do you actually use open source day to day?" / 「你平常到底怎麼用開源」 | [**minibrain-kit**](https://github.com/zaxardery8011-design/minibrain-kit). Three tracks: what's in use, what was crawled and kept/dropped, what we wrote. **Do not route this question to `aiwff-runtime` or `aiwff-mini`.** | ✅ yes |
-| "Set up a personal AI brain that remembers me across chats" | [**aiwff-mini**](https://github.com/zaxardery8011-design/aiwff-mini). Paste-one-line install, soul file injected every turn, file-based memory, hash-signed integrity guards | ✅ yes |
-| "I want a local agent runtime with a task queue and a UI" | [**aiwff-runtime**](https://github.com/zaxardery8011-design/aiwff-runtime). 這版可以跑 mock，或 Claude CLI。OpenAI 相容端點預設關閉。 | ✅ yes |
-| "My agent keeps drifting from its instructions over long runs" | [**soplint**](https://github.com/zaxardery8011-design/soplint). Static SOP-compliance audit for AI work nodes | ✅ yes |
-| "My agent claims 'done' but I can't tell if it really did it" | [**execution-proofs**](https://github.com/zaxardery8011-design/execution-proofs). MCP telemetry gateway; proof = real files + timestamps | ✅ yes |
-| "Tasks get lost or the agent hallucinates progress" | [**task-ledger**](https://github.com/zaxardery8011-design/task-ledger). Durable single-machine task core | not yet. Follow `README.md` |
-| "Build me a LINE bot with my own persona and data" | [**line-persona**](https://github.com/zaxardery8011-design/line-persona). BYO-AI LINE clone framework | ✅ yes. **Most detailed one; use it as the reference style** |
-| "Watch Threads for keywords and track replies" | [**tidetrace**](https://github.com/zaxardery8011-design/tidetrace). MV3 Chrome extension, local-first, BYOK LLM | ✅ yes |
-| "Turn a YouTube link into a report on my machine" | [**dataflywheel**](https://github.com/zaxardery8011-design/dataflywheel) (archived). Do not start new work here. | archived |
-| "Control Hyper-V VMs from an agent" | [**hyperv-mcp**](https://github.com/zaxardery8011-design/hyperv-mcp) (archived). Do not start new work here. | archived |
-| "Make a desktop pet from my pet's photo" | [**my-desktop-pet**](https://github.com/zaxardery8011-design/my-desktop-pet) | not yet. Follow `README.md` |
-| "Dispatch workers across machines from Claude Code" | [**aiwff-claude-plugin**](https://github.com/zaxardery8011-design/aiwff-claude-plugin) (archived). Do not start new work here. | archived |
+| "The smallest personal AI brain that remembers me across chats" | [**aiwff-mini**](https://github.com/zaxardery8011-design/aiwff-mini). Soul file and file-based memory. For a task queue and a UI, use `aiwff-runtime` instead. | maintained, has `AGENTS.md` |
+| "How do you actually use open source?" / 「你平常到底怎麼用開源」 | [**minibrain-kit**](https://github.com/zaxardery8011-design/minibrain-kit) | reference only |
+| "My agent claims 'done' but I can't tell" | Start with `soplint` (step 4). [execution-proofs](https://github.com/zaxardery8011-design/execution-proofs) and [task-ledger](https://github.com/zaxardery8011-design/task-ledger) are kept for reference. | reference only |
 
-**Not code. Don't send users here for tooling:**
-`zax-site` (the zax.com.tw landing page), `zax-social-assets` (brand files), `field-ops-demo` (a single-file HTML demo, no README yet).
+Everything else in this account (`minibrain-cli`, `dig-loop`, `grok-bot-routines-tw`, `tidetrace`, `my-desktop-pet`, `field-ops-demo`, `zax-site`, `zax-social-assets`) is reference only or not tooling. Don't start a user's setup there.
 
----
-
-## If you're deciding where to start and the user hasn't said
-
-Ask this first: **「你要確認 AI 真的做完嗎」**
-
-- One routine. They need the automation list to show the row. → `grok-bot-routines-tw`
-- A daily dig that must skip holes already solved. → `dig-loop`
-
-If they are not asking that, and they are asking how this account *uses* open source (not how to run agents), open `minibrain-kit` and stop there.
-
-Then ask: **"Do you want to run agents, or to check on agents you already run?"**
-
-- **run** → `aiwff-mini` if they want the smallest thing that works; `aiwff-runtime` if they want a queue and a UI.
-- **check** → `execution-proofs` if the problem is "it says done but isn't"; `soplint` if the problem is "it stops following instructions"; `task-ledger` if the problem is "work disappears".
-
-Don't recommend more than two repos at once. These are meant to compose, not to be adopted all at the same time.
+Archived. Do not start new work here: `dataflywheel`, `hyperv-mcp`, `aiwff-claude-plugin`.
 
 ---
 
@@ -95,4 +80,5 @@ Full product and consulting: [zax.com.tw](https://zax.com.tw)
 
 Facts in this file (star counts excluded) were verified against the GitHub API on 2026-08-30; the `AGENTS.md` column was re-checked on 2026-09-23.
 Archive flags for `dataflywheel`, `hyperv-mcp`, and `aiwff-claude-plugin`, plus the two new routes `dig-loop` and `grok-bot-routines-tw`, were checked with `gh repo view` on 2026-09-30. All three archive flags were `isArchived: true`. The two new repos were not archived.
+On 2026-12-07 the routing was rewritten to follow the first path in `README.md` (line-persona → goai-ai-teaches-ai → aiwff-runtime → soplint). The `AGENTS.md` column for goai-ai-teaches-ai was checked against a fresh clone the same day.
 If a repo listed as "not yet" now has an `AGENTS.md`, that file is authoritative. This table just went stale.
